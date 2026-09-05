@@ -33,28 +33,36 @@ export default function FiltersPanel({ genres, filters, onChange, onReset, disab
         <legend>
           Géneros{' '}
           <span className="field__hint">
-            {allGenres ? 'todos' : `${filters.genres.length} seleccionados`}
+            {allGenres
+              ? 'todos'
+              : `${filters.genres.length} seleccionado${filters.genres.length === 1 ? '' : 's'}`}
           </span>
         </legend>
-        <div className="chips">
-          <button
-            type="button"
-            className={`chip ${allGenres ? 'chip--on' : ''}`}
-            onClick={() => onChange({ genres: [] })}
-          >
-            Todos
-          </button>
+
+        <div className="checklist">
           {genres.map((g) => (
-            <button
-              key={g.id}
-              type="button"
-              className={`chip ${filters.genres.includes(g.id) ? 'chip--on' : ''}`}
-              onClick={() => toggleGenre(g.id)}
-            >
-              {g.name}
-            </button>
+            <label key={g.id} className="check">
+              <input
+                type="checkbox"
+                checked={filters.genres.includes(g.id)}
+                onChange={() => toggleGenre(g.id)}
+              />
+              <span>{g.name}</span>
+            </label>
           ))}
         </div>
+
+        {allGenres ? (
+          <p className="field__note">Sin marcar ninguno = cualquier género.</p>
+        ) : (
+          <button
+            type="button"
+            className="link-btn link-btn--left"
+            onClick={() => onChange({ genres: [] })}
+          >
+            Quitar selección
+          </button>
+        )}
       </fieldset>
 
       {/* Rango de años */}
