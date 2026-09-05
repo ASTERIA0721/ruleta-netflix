@@ -1,0 +1,7 @@
+# API Key v3 de TMDB.
+# Consíguela gratis en: https://www.themoviedb.org/settings/api
+# (Regístrate -> Settings -> API -> "API Key (v3 auth)")
+#
+# Local: copia este archivo a .env.local y pega tu key abajo.
+# Producción (Vercel): Project Settings -> Environment Variables -> TMDB_API_KEY
+TMDB_API_KEY=

@@ -52,7 +52,8 @@ export function buildDiscoverParams(filters = {}, page = 1) {
   }
 
   if (Array.isArray(filters.genres) && filters.genres.length) {
-    params.with_genres = filters.genres.join(',')
+    // "|" = OR -> películas que sean de CUALQUIERA de los géneros elegidos.
+    params.with_genres = filters.genres.join('|')
   }
   if (filters.yearFrom) params['primary_release_date.gte'] = `${filters.yearFrom}-01-01`
   if (filters.yearTo) params['primary_release_date.lte'] = `${filters.yearTo}-12-31`

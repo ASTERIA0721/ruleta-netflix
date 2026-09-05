@@ -20,8 +20,8 @@ describe('buildDiscoverParams', () => {
     expect(buildDiscoverParams({}, 7).page).toBe(7)
   })
 
-  it('une los géneros seleccionados con coma y los omite si no hay', () => {
-    expect(buildDiscoverParams({ genres: [28, 35] }).with_genres).toBe('28,35')
+  it('une los géneros seleccionados con "|" (OR) y los omite si no hay', () => {
+    expect(buildDiscoverParams({ genres: [28, 35] }).with_genres).toBe('28|35')
     expect(buildDiscoverParams({ genres: [] })).not.toHaveProperty('with_genres')
   })
 
