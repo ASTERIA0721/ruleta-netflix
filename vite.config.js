@@ -1,32 +1,28 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { tmdbMiddleware } from './server/tmdbProxy.js'
 
 /**
- * En desarrollo (`npm run dev`) Vite hace de proxy hacia la API de TMDB y
- * añade la `TMDB_API_KEY` desde `.env.local`, replicando lo que en producción
- * hace la Vercel Function de `api/tmdb`. Así el frontend siempre llama a
- * `/api/tmdb/...` y la key nunca llega al navegador ni al bundle.
+ * En dev y en `vite preview`, este plugin resuelve `/api/tmdb` con la misma
+ * lógica que la Vercel Function de producción (`api/tmdb.js`), leyendo la
+ * `TMDB_API_KEY` de `.env.local`. La key nunca llega al navegador.
  */
+function tmdbProxyPlugin(apiKey) {
+  // No devolver el resultado de `.use()`: Vite interpretaría un valor de
+  // retorno de `configureServer` como hook "post" y lo invocaría como función.
+  const mount = (server) => {
+    server.middlewares.use('/api/tmdb', tmdbMiddleware(apiKey))
+  }
+  return {
+    name: 'tmdb-proxy',
+    configureServer: mount,
+    configurePreviewServer: mount,
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const apiKey = env.TMDB_API_KEY ?? ''
-
   return {
-    plugins: [react()],
-    server: {
-      proxy: {
-        '/api/tmdb': {
-          target: 'https://api.themoviedb.org',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api\/tmdb/, '/3'),
-          configure: (proxy) => {
-            proxy.on('proxyReq', (proxyReq) => {
-              const hasQuery = proxyReq.path.includes('?')
-              proxyReq.path += `${hasQuery ? '&' : '?'}api_key=${apiKey}`
-            })
-          },
-        },
-      },
-    },
+    plugins: [react(), tmdbProxyPlugin(env.TMDB_API_KEY)],
   }
 })

@@ -57,7 +57,7 @@ npm run build   # build de producción a dist/
 
 ## Cómo funciona la ruleta
 
-`GET /api/tmdb/discover/movie` con los filtros activos + `with_watch_providers=8`
+`GET /api/tmdb?path=discover/movie` con los filtros activos + `with_watch_providers=8`
 (Netflix), `with_watch_monetization_types=flatrate` y `watch_region=<región>`.
 Se lee `total_pages` (tope 500 de TMDB), se elige **una página al azar** y luego
 **una película al azar** de esa página. Así la aleatoriedad cubre todo el
@@ -66,14 +66,16 @@ catálogo filtrado sin descargarlo entero.
 ## Estructura
 
 ```
-api/tmdb/[...path].js   Proxy serverless a TMDB (allowlist de rutas + api_key)
+api/tmdb.js             Vercel Function: /api/tmdb?path=<ruta>&<params>
+server/tmdbProxy.js     Lógica del proxy (allowlist + api_key), compartida
+                        por la Function y por el dev/preview de Vite
 src/
   lib/tmdb.js           Cliente HTTP + construcción de parámetros de discover
   lib/roulette.js       Lógica del giro (pura, testeada)
   lib/constants.js      Regiones, idiomas, años, IDs
   hooks/useRoulette.js  Estado: géneros, filtros, giro, resultado
-  components/           FiltersPanel · Wheel · MovieResult · ErrorBanner
-vite.config.js          Proxy /api/tmdb -> TMDB en desarrollo
+  components/           FiltersPanel · GenreDropdown · Wheel · MovieResult · ErrorBanner
+vite.config.js          Plugin que sirve /api/tmdb en dev y en `vite preview`
 tests/                  Vitest
 ```
 

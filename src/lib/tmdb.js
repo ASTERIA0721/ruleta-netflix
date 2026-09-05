@@ -8,7 +8,8 @@ const API_BASE = '/api/tmdb'
 
 /** Petición GET al proxy de TMDB. Lanza Error con mensaje legible si falla. */
 async function tmdbGet(path, params = {}) {
-  const url = new URL(`${API_BASE}/${path}`, window.location.origin)
+  const url = new URL(API_BASE, window.location.origin)
+  url.searchParams.set('path', path)
   url.searchParams.set('language', TMDB_LANGUAGE)
   for (const [key, value] of Object.entries(params)) {
     if (value === undefined || value === null || value === '') continue
