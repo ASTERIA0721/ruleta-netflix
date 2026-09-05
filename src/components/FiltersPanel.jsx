@@ -1,4 +1,5 @@
 import { LANGUAGES, REGIONS, YEARS } from '../lib/constants.js'
+import GenreDropdown from './GenreDropdown.jsx'
 
 /**
  * Panel de filtros de la ruleta.
@@ -12,12 +13,6 @@ import { LANGUAGES, REGIONS, YEARS } from '../lib/constants.js'
  */
 export default function FiltersPanel({ genres, filters, onChange, onReset, disabled }) {
   const allGenres = filters.genres.length === 0
-
-  function toggleGenre(id) {
-    const set = new Set(filters.genres)
-    set.has(id) ? set.delete(id) : set.add(id)
-    onChange({ genres: [...set] })
-  }
 
   return (
     <form className="filters glass" onSubmit={(e) => e.preventDefault()}>
@@ -39,30 +34,12 @@ export default function FiltersPanel({ genres, filters, onChange, onReset, disab
           </span>
         </legend>
 
-        <div className="checklist">
-          {genres.map((g) => (
-            <label key={g.id} className="check">
-              <input
-                type="checkbox"
-                checked={filters.genres.includes(g.id)}
-                onChange={() => toggleGenre(g.id)}
-              />
-              <span>{g.name}</span>
-            </label>
-          ))}
-        </div>
-
-        {allGenres ? (
-          <p className="field__note">Sin marcar ninguno = cualquier género.</p>
-        ) : (
-          <button
-            type="button"
-            className="link-btn link-btn--left"
-            onClick={() => onChange({ genres: [] })}
-          >
-            Quitar selección
-          </button>
-        )}
+        <GenreDropdown
+          genres={genres}
+          selected={filters.genres}
+          onChange={(ids) => onChange({ genres: ids })}
+          disabled={disabled}
+        />
       </fieldset>
 
       {/* Rango de años */}
