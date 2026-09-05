@@ -1,0 +1,100 @@
+:root {
+  /* Glass — tema claro */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.14);
+  --blur: blur(20px) saturate(160%);
+
+  --radius: 20px;
+  --radius-sm: 12px;
+
+  --text: #1f2340;
+  --text-soft: #5b6079;
+  --brand: #e50914;
+  --accent: #7c8bff;
+
+  --ring: 0 0 0 3px rgba(124, 139, 255, 0.35);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #ffe1ec 0%, #e9e7ff 45%, #dcf4ff 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* Manchas de color de fondo para dar profundidad al glass */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(38rem 38rem at 12% 8%, rgba(255, 106, 156, 0.4), transparent 60%),
+    radial-gradient(32rem 32rem at 88% 20%, rgba(124, 139, 255, 0.38), transparent 60%),
+    radial-gradient(34rem 34rem at 70% 92%, rgba(0, 194, 168, 0.28), transparent 60%);
+  pointer-events: none;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
